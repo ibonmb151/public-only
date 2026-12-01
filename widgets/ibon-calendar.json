@@ -9,6 +9,14 @@
  },
  {
   "fecha": "2026-12-01",
+  "hora": "23:59",
+  "asignatura": "Innovación",
+  "titulo": "Subir ejercicio en clase",
+  "entregables": "Presentación de competencia, hoja de ruta, equipo, riesgos y propuesta",
+  "tipo": "ENTREGA"
+ },
+ {
+  "fecha": "2026-12-01",
   "asignatura": "Innovación",
   "titulo": "Exposición CLIC",
   "app": "Canva",
