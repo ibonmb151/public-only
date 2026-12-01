@@ -10,591 +10,595 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:clase-001@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261201T070000Z
 DTEND:20261201T085000Z
-SUMMARY:Innovación · Clase
+SUMMARY:[CLASE] Innovación · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-002@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261201T090000Z
 DTEND:20261201T105000Z
-SUMMARY:Fluidomecánica · Clase
+SUMMARY:[CLASE] Fluidomecánica · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-bastidor@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261201T215900Z
 DTEND:20261201T225900Z
-SUMMARY:Resistencia · Diseño del bastidor
+SUMMARY:[ENTREGA] Resistencia · Diseño del bastidor
 DESCRIPTION:Metalpla + informe PDF (máx. 10 páginas)\, nombre UD3_GRUPO
  XX_INFORME.pdf. Límite 23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Resistencia · Diseño del bastidor
+DESCRIPTION:[ENTREGA] Resistencia · Diseño del bastidor
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Resistencia · Diseño del bastidor
+DESCRIPTION:[ENTREGA] Resistencia · Diseño del bastidor
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exp-innovacion-1201@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 TRANSP:TRANSPARENT
-SUMMARY:Innovación · Exposición CLIC
+SUMMARY:[EXPOSICIÓN] Innovación · Exposición CLIC
 DESCRIPTION:Exposición oral del proyecto CLIC. Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Innovación · Exposición CLIC
+DESCRIPTION:[EXPOSICIÓN] Innovación · Exposición CLIC
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exp-fluido-1201@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 TRANSP:TRANSPARENT
-SUMMARY:Fluidomecánica · Exposición transformadores
+SUMMARY:[EXPOSICIÓN] Fluidomecánica · Exposición transformadores
 DESCRIPTION:Exposición oral. Parte 4: láminas 12 a 14. Hora por confirm
  ar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Fluidomecánica · Exposición transformadores
+DESCRIPTION:[EXPOSICIÓN] Fluidomecánica · Exposición transformadores
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-003@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261202T070000Z
 DTEND:20261202T085000Z
-SUMMARY:Ergonomía · Clase
+SUMMARY:[CLASE] Ergonomía · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-004@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261202T090000Z
 DTEND:20261202T105000Z
-SUMMARY:Ingeniería de Materiales · Clase
+SUMMARY:[CLASE] Ingeniería de Materiales · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-005@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261202T111000Z
 DTEND:20261202T130000Z
-SUMMARY:Fluidomecánica · Clase
+SUMMARY:[CLASE] Fluidomecánica · Clase
 DESCRIPTION:Horario de clase (12:10–14:00). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-006@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261203T070000Z
 DTEND:20261203T085000Z
-SUMMARY:Ingeniería de Producto · Clase
+SUMMARY:[CLASE] Ingeniería de Producto · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-007@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261203T090000Z
 DTEND:20261203T105000Z
-SUMMARY:Ergonomía · Clase
+SUMMARY:[CLASE] Ergonomía · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-008@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261203T111000Z
 DTEND:20261203T130000Z
-SUMMARY:Resistencia · Clase
+SUMMARY:[CLASE] Resistencia · Clase
 DESCRIPTION:Horario de clase (12:10–14:00). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-009@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261204T070000Z
 DTEND:20261204T085000Z
-SUMMARY:Innovación · Clase
+SUMMARY:[CLASE] Innovación · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-materiales-memoria@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261204T080000Z
 DTEND:20261204T090000Z
-SUMMARY:Materiales · Memoria trabajo final
+SUMMARY:[ENTREGA] Materiales · Memoria trabajo final
 DESCRIPTION:Entrega en ALUD. Límite 10:00.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Materiales · Memoria trabajo final
+DESCRIPTION:[ENTREGA] Materiales · Memoria trabajo final
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Materiales · Memoria trabajo final
+DESCRIPTION:[ENTREGA] Materiales · Memoria trabajo final
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-010@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261204T090000Z
 DTEND:20261204T105000Z
-SUMMARY:Ingeniería de Producto · Clase
+SUMMARY:[CLASE] Ingeniería de Producto · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-innovacion-parcial@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261204T215900Z
 DTEND:20261204T225900Z
-SUMMARY:Innovación · Entrega parcial
+SUMMARY:[ENTREGA] Innovación · Entrega parcial
 DESCRIPTION:Entrega parcial del trabajo final (12\,5 % de la nota). Lími
  te 23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Innovación · Entrega parcial
+DESCRIPTION:[ENTREGA] Innovación · Entrega parcial
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Innovación · Entrega parcial
+DESCRIPTION:[ENTREGA] Innovación · Entrega parcial
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-01@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 TRANSP:TRANSPARENT
-SUMMARY:Materiales · Charla Mayer y entrega prefinal
+SUMMARY:[EXAMEN] Materiales · Charla Mayer y entrega prefinal
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Materiales · Charla Mayer y entrega prefinal
+DESCRIPTION:[EXAMEN] Materiales · Charla Mayer y entrega prefinal
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-011@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261207T070000Z
 DTEND:20261207T085000Z
-SUMMARY:Electrotecnia · Clase
+SUMMARY:[CLASE] Electrotecnia · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-012@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261207T090000Z
 DTEND:20261207T105000Z
-SUMMARY:Ingeniería de Materiales · Clase
+SUMMARY:[CLASE] Ingeniería de Materiales · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-013@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261207T111000Z
 DTEND:20261207T130000Z
-SUMMARY:Resistencia · Clase
+SUMMARY:[CLASE] Resistencia · Clase
 DESCRIPTION:Horario de clase (12:10–14:00). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-014@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261208T070000Z
 DTEND:20261208T085000Z
-SUMMARY:Innovación · Clase
+SUMMARY:[CLASE] Innovación · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-015@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261208T090000Z
 DTEND:20261208T105000Z
-SUMMARY:Fluidomecánica · Clase
+SUMMARY:[CLASE] Fluidomecánica · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-ergonomia-checklist@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261208T215900Z
 DTEND:20261208T225900Z
-SUMMARY:Ergonomía · Check list
+SUMMARY:[ENTREGA] Ergonomía · Check list
 DESCRIPTION:Check list individual. Límite 23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ergonomía · Check list
+DESCRIPTION:[ENTREGA] Ergonomía · Check list
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ergonomía · Check list
+DESCRIPTION:[ENTREGA] Ergonomía · Check list
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-016@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261209T070000Z
 DTEND:20261209T085000Z
-SUMMARY:Ergonomía · Clase
+SUMMARY:[CLASE] Ergonomía · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-materiales-presentacion@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261209T080000Z
 DTEND:20261209T090000Z
-SUMMARY:Materiales · Presentación trabajo final
+SUMMARY:[EXPOSICIÓN] Materiales · Presentación trabajo final
 DESCRIPTION:Entrega y presentación. Límite 10:00.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Materiales · Presentación trabajo final
+DESCRIPTION:[EXPOSICIÓN] Materiales · Presentación trabajo final
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Materiales · Presentación trabajo final
+DESCRIPTION:[EXPOSICIÓN] Materiales · Presentación trabajo final
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-017@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261209T090000Z
 DTEND:20261209T105000Z
-SUMMARY:Ingeniería de Materiales · Clase
+SUMMARY:[CLASE] Ingeniería de Materiales · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-018@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261209T111000Z
 DTEND:20261209T130000Z
-SUMMARY:Fluidomecánica · Clase
+SUMMARY:[CLASE] Fluidomecánica · Clase
 DESCRIPTION:Horario de clase (12:10–14:00). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-019@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261210T070000Z
 DTEND:20261210T085000Z
-SUMMARY:Ingeniería de Producto · Clase
+SUMMARY:[CLASE] Ingeniería de Producto · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-020@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261210T090000Z
 DTEND:20261210T105000Z
-SUMMARY:Ergonomía · Clase
+SUMMARY:[CLASE] Ergonomía · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-021@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261210T111000Z
 DTEND:20261210T130000Z
-SUMMARY:Resistencia · Clase
+SUMMARY:[CLASE] Resistencia · Clase
 DESCRIPTION:Horario de clase (12:10–14:00). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-022@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261211T070000Z
 DTEND:20261211T085000Z
-SUMMARY:Innovación · Clase
+SUMMARY:[CLASE] Innovación · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-023@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261211T090000Z
 DTEND:20261211T105000Z
-SUMMARY:Ingeniería de Producto · Clase
+SUMMARY:[CLASE] Ingeniería de Producto · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-fluido-cp4@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261211T215900Z
 DTEND:20261211T225900Z
-SUMMARY:Fluidomecánica · Caso práctico 4
+SUMMARY:[ENTREGA] Fluidomecánica · Caso práctico 4
 DESCRIPTION:Simulación CFD del rodete + informe. Límite 23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Fluidomecánica · Caso práctico 4
+DESCRIPTION:[ENTREGA] Fluidomecánica · Caso práctico 4
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Fluidomecánica · Caso práctico 4
+DESCRIPTION:[ENTREGA] Fluidomecánica · Caso práctico 4
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-024@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261214T070000Z
 DTEND:20261214T085000Z
-SUMMARY:Electrotecnia · Clase
+SUMMARY:[CLASE] Electrotecnia · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-025@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261214T090000Z
 DTEND:20261214T105000Z
-SUMMARY:Ingeniería de Materiales · Clase
+SUMMARY:[CLASE] Ingeniería de Materiales · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-026@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261214T111000Z
 DTEND:20261214T130000Z
-SUMMARY:Resistencia · Clase
+SUMMARY:[CLASE] Resistencia · Clase
 DESCRIPTION:Horario de clase (12:10–14:00). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-027@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261215T070000Z
 DTEND:20261215T085000Z
-SUMMARY:Innovación · Clase
+SUMMARY:[CLASE] Innovación · Clase
 DESCRIPTION:Horario de clase (08:00–09:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:clase-028@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261215T090000Z
 DTEND:20261215T105000Z
-SUMMARY:Fluidomecánica · Clase
+SUMMARY:[CLASE] Fluidomecánica · Clase
 DESCRIPTION:Horario de clase (10:00–11:50). Último día de clase: mart
  es 15/12.
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-resistencia-bobina@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261216T215900Z
 DTEND:20261216T225900Z
-SUMMARY:Resistencia · Soporte de bobina
+SUMMARY:[ENTREGA] Resistencia · Soporte de bobina
 DESCRIPTION:ANSYS (.wbpz obligatorio) + memoria (máx. 15 páginas). Lím
  ite 23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Resistencia · Soporte de bobina
+DESCRIPTION:[ENTREGA] Resistencia · Soporte de bobina
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Resistencia · Soporte de bobina
+DESCRIPTION:[ENTREGA] Resistencia · Soporte de bobina
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-innovacion-final@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261218T215900Z
 DTEND:20261218T225900Z
-SUMMARY:Innovación · Entrega final
+SUMMARY:[ENTREGA] Innovación · Entrega final
 DESCRIPTION:Entrega final del trabajo (22\,5 % de la nota). Límite 23:59
  .
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Innovación · Entrega final
+DESCRIPTION:[ENTREGA] Innovación · Entrega final
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Innovación · Entrega final
+DESCRIPTION:[ENTREGA] Innovación · Entrega final
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-producto-earlybirds@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20261218T215900Z
 DTEND:20261218T225900Z
-SUMMARY:Producto · TP 4 Early Birds (opcional)
+SUMMARY:[ENTREGA] Producto · TP 4 Early Birds (opcional)
 DESCRIPTION:Entrega temprana del TP 4. Confirmar el año en ALUD. Límite
   23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Producto · TP 4 Early Birds (opcional)
+DESCRIPTION:[ENTREGA] Producto · TP 4 Early Birds (opcional)
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Producto · TP 4 Early Birds (opcional)
+DESCRIPTION:[ENTREGA] Producto · TP 4 Early Birds (opcional)
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-02@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 TRANSP:TRANSPARENT
-SUMMARY:Innovación · Presentación Tecnalia
+SUMMARY:[EXAMEN] Innovación · Presentación Tecnalia
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Innovación · Presentación Tecnalia
+DESCRIPTION:[EXAMEN] Innovación · Presentación Tecnalia
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-03@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 TRANSP:TRANSPARENT
-SUMMARY:Fluidomecánica · Examen ordinaria
+SUMMARY:[EXAMEN] Fluidomecánica · Examen ordinaria
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Fluidomecánica · Examen ordinaria
+DESCRIPTION:[EXAMEN] Fluidomecánica · Examen ordinaria
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-04@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 TRANSP:TRANSPARENT
-SUMMARY:Electrotecnia · Examen ordinaria
+SUMMARY:[EXAMEN] Electrotecnia · Examen ordinaria
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Electrotecnia · Examen ordinaria
+DESCRIPTION:[EXAMEN] Electrotecnia · Examen ordinaria
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-05@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 TRANSP:TRANSPARENT
-SUMMARY:Ingeniería de Materiales · Examen ordinaria
+SUMMARY:[EXAMEN] Ingeniería de Materiales · Examen ordinaria
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ingeniería de Materiales · Examen ordinaria
+DESCRIPTION:[EXAMEN] Ingeniería de Materiales · Examen ordinaria
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ent-producto-tp4@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20270112T215900Z
 DTEND:20270112T225900Z
-SUMMARY:Producto · Entrega TP 4 (examen final)
+SUMMARY:[ENTREGA] Producto · Entrega TP 4 (examen final)
 DESCRIPTION:PDF máx. 30 páginas + .XT + planos 2D en PDF + ZIP. Nombres
   Grupo_X_TP4_[MARCA]. Límite 23:59.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Producto · Entrega TP 4 (examen final)
+DESCRIPTION:[ENTREGA] Producto · Entrega TP 4 (examen final)
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Producto · Entrega TP 4 (examen final)
+DESCRIPTION:[ENTREGA] Producto · Entrega TP 4 (examen final)
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exp-producto-tp4@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART:20270113T103000Z
 DTEND:20270113T123000Z
-SUMMARY:Producto · Presentación + examen teórico TP 4
+SUMMARY:[EXPOSICIÓN] Producto · Presentación + examen teórico TP 4
 DESCRIPTION:Presentación (máx. 1 h) y examen teórico (máx. 1 h).
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Producto · Presentación + examen teórico TP 4
+DESCRIPTION:[EXPOSICIÓN] Producto · Presentación + examen teórico TP 
+ 4
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Producto · Presentación + examen teórico TP 4
+DESCRIPTION:[EXPOSICIÓN] Producto · Presentación + examen teórico TP 
+ 4
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-06@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 TRANSP:TRANSPARENT
-SUMMARY:Ingeniería de Producto · Examen final TP4 (ver entrega)
+SUMMARY:[EXAMEN] Ingeniería de Producto · Examen final TP4 (ver entrega
+ )
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ingeniería de Producto · Examen final TP4 (ver entrega)
+DESCRIPTION:[EXAMEN] Ingeniería de Producto · Examen final TP4 (ver ent
+ rega)
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ord-07@ibon-calendar
-DTSTAMP:20261201T084004Z
+DTSTAMP:20261201T084106Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 TRANSP:TRANSPARENT
-SUMMARY:Ergonomía · Examen ordinaria
+SUMMARY:[EXAMEN] Ergonomía · Examen ordinaria
 DESCRIPTION:Fecha según la hoja de calendario de convocatoria ordinaria.
   Hora por confirmar.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ergonomía · Examen ordinaria
+DESCRIPTION:[EXAMEN] Ergonomía · Examen ordinaria
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
