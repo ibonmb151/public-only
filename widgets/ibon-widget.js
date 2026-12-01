@@ -1,0 +1,226 @@
+// Ibon Calendar · widget para Scriptable (iPhone)
+// Pantalla de inicio:
+//   mediano → "Inicio 1": la siguiente tarea en grande, la siguiente y el próximo examen
+//   grande  → "Inicio 2": los próximos 7 días con un punto por tarea y la lista de próximas
+//   pequeño → la siguiente tarea con su cuenta atrás
+// Pantalla de bloqueo:
+//   circular    → "Bloqueo 4": anillo que se llena según se acerca la fecha.
+//                  Parámetro del widget: 1, 2, 3 o 4 = qué tarea mostrar (1 = la siguiente).
+//   rectangular → la siguiente tarea con su tipo
+//   en línea    → la siguiente tarea en una línea
+// Se adapta solo al modo claro u oscuro del iPhone.
+
+const DATA_URL = "https://raw.githubusercontent.com/ibonmb151/public-only/main/widgets/ibon-calendar.json";
+const CACHE = "ibon-calendar.json";
+
+// ---------- colores (claro, oscuro) ----------
+const dyn = (claro, oscuro, a = 1) => Color.dynamic(new Color(claro, a), new Color(oscuro, a));
+const C = {
+  fondo: dyn("#F4F6FB", "#1C1C1E"),
+  tarjeta: dyn("#FFFFFF", "#2C2C2E"),
+  texto: dyn("#2B2D42", "#F2F2F7"),
+  suave: dyn("#5A6178", "#A1A1AA"),
+  hoyFondo: dyn("#2B2D42", "#F2F2F7"),
+  hoyTexto: dyn("#FFFFFF", "#1C1C1E"),
+};
+const TIPO = {
+  ENTREGA: { marca: dyn("#4A9FD0", "#9FD8F5"), tinte: dyn("#BFE3F7", "#9FD8F5", 0.28), etiqueta: "ENTREGA" },
+  EXAMEN: { marca: dyn("#D9675A", "#FF9A8A"), tinte: dyn("#FFB3A8", "#FF9A8A", 0.28), etiqueta: "EXAMEN" },
+  "EXPOSICIÓN": { marca: dyn("#9A6FD6", "#C7A6FF"), tinte: dyn("#D4B8F5", "#C7A6FF", 0.28), etiqueta: "EXPOSICIÓN" },
+};
+const tipoDe = (e) => TIPO[e.tipo] || TIPO.ENTREGA;
+
+// ---------- datos ----------
+async function cargar() {
+  const fm = FileManager.local();
+  const ruta = fm.joinPath(fm.documentsDirectory(), CACHE);
+  try {
+    const datos = await new Request(DATA_URL).loadJSON();
+    if (Array.isArray(datos)) { fm.writeString(ruta, JSON.stringify(datos)); return datos; }
+  } catch (err) { /* sin conexión: se usa la copia guardada */ }
+  if (fm.fileExists(ruta)) return JSON.parse(fm.readString(ruta));
+  return null;
+}
+
+const dia0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const fechaDe = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const diasHasta = (e) => Math.round((fechaDe(e.fecha) - dia0(new Date())) / 864e5);
+const DIAS = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+function pendientes(datos) {
+  const ahora = new Date();
+  return datos
+    .filter((e) => {
+      if (!e.hora) return fechaDe(e.fecha) >= dia0(ahora);
+      const [h, m] = e.hora.split(":").map(Number);
+      const f = fechaDe(e.fecha); f.setHours(h, m);
+      return f >= ahora;
+    })
+    .sort((a, b) => (a.fecha + (a.hora || "99")).localeCompare(b.fecha + (b.hora || "99")));
+}
+function cuando(e) {
+  const n = diasHasta(e);
+  const h = e.hora ? ` · ${e.hora}` : "";
+  if (n <= 0) return `hoy${h}`;
+  if (n === 1) return `mañana${h}`;
+  const d = fechaDe(e.fecha);
+  return `${DIAS[d.getDay()].toLowerCase()} ${d.getDate()} ${MESES[d.getMonth()]}${h}`;
+}
+const cuenta = (e) => { const n = diasHasta(e); return n <= 0 ? "Hoy" : `${n} d`; };
+
+// ---------- piezas ----------
+function txt(st, s, font, col, lineas = 1) {
+  const t = st.addText(s); t.font = font; t.textColor = col; t.lineLimit = lineas; t.minimumScaleFactor = 0.75; return t;
+}
+function tarjeta(st, e, grande) {
+  const tp = tipoDe(e);
+  const c = st.addStack(); c.layoutVertically(); c.backgroundColor = tp.tinte; c.cornerRadius = grande ? 16 : 14;
+  c.setPadding(grande ? 10 : 8, 10, grande ? 10 : 8, 10);
+  txt(c, `${tp.etiqueta} · ${e.asignatura.toUpperCase()}`, Font.boldSystemFont(9), tp.marca);
+  if (grande) { c.addSpacer(2); txt(c, cuenta(e), Font.heavySystemFont(30), C.texto); }
+  c.addSpacer(2);
+  txt(c, e.titulo, Font.boldSystemFont(grande ? 14 : 12), C.texto, grande ? 2 : 1);
+  txt(c, cuando(e), Font.systemFont(10), C.suave);
+  if (grande) c.addSpacer();
+  return c;
+}
+
+// Mediano: "Inicio 1"
+function mediano(w, lista) {
+  const noExamen = lista.filter((e) => e.tipo !== "EXAMEN");
+  const examen = lista.find((e) => e.tipo === "EXAMEN");
+  const fila = w.addStack(); fila.spacing = 8;
+  const izq = noExamen[0] || lista[0];
+  if (izq) { const t = tarjeta(fila, izq, true); t.size = new Size(170, 0); }
+  const der = fila.addStack(); der.layoutVertically(); der.spacing = 8;
+  const pequeñas = [noExamen[1], examen].filter(Boolean);
+  pequeñas.forEach((e) => { const t = tarjeta(der, e, false); t.size = new Size(140, 0); });
+}
+
+// Grande: "Inicio 2"
+function grande(w, lista) {
+  const cab = w.addStack();
+  txt(cab, "PRÓXIMOS 7 DÍAS", Font.boldSystemFont(11), C.suave);
+  cab.addSpacer();
+  const hoy = dia0(new Date());
+  const fin = new Date(hoy); fin.setDate(fin.getDate() + 6);
+  txt(cab, `${hoy.getDate()} – ${fin.getDate()} ${MESES[fin.getMonth()]}`, Font.systemFont(11), C.suave);
+  w.addSpacer(8);
+
+  const semana = w.addStack(); semana.spacing = 4;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(hoy); d.setDate(d.getDate() + i);
+    const s = iso(d);
+    const esHoy = i === 0;
+    const celda = semana.addStack(); celda.layoutVertically(); celda.size = new Size(42, 54);
+    celda.cornerRadius = 12; celda.backgroundColor = esHoy ? C.hoyFondo : C.tarjeta; celda.centerAlignContent();
+    const col = esHoy ? C.hoyTexto : C.texto;
+    const l1 = celda.addStack(); l1.addSpacer(); txt(l1, DIAS[d.getDay()], Font.semiboldSystemFont(8), esHoy ? C.hoyTexto : C.suave); l1.addSpacer();
+    const l2 = celda.addStack(); l2.addSpacer(); txt(l2, String(d.getDate()), Font.boldSystemFont(14), col); l2.addSpacer();
+    const puntos = celda.addStack(); puntos.addSpacer(); puntos.spacing = 2;
+    lista.filter((e) => e.fecha === s).slice(0, 4).forEach((e) => {
+      const p = puntos.addStack(); p.size = new Size(5, 5); p.cornerRadius = 2.5; p.backgroundColor = tipoDe(e).marca;
+    });
+    puntos.addSpacer();
+  }
+  w.addSpacer(10);
+
+  lista.slice(0, 5).forEach((e, i) => {
+    if (i) w.addSpacer(6);
+    const f = w.addStack(); f.centerAlignContent(); f.backgroundColor = C.tarjeta; f.cornerRadius = 12; f.setPadding(7, 8, 7, 10);
+    const barra = f.addStack(); barra.size = new Size(4, 26); barra.cornerRadius = 2; barra.backgroundColor = tipoDe(e).marca;
+    f.addSpacer(8);
+    const t = f.addStack(); t.layoutVertically();
+    txt(t, e.titulo, Font.boldSystemFont(12), C.texto);
+    txt(t, `${tipoDe(e).etiqueta} · ${e.asignatura} · ${cuando(e)}`, Font.systemFont(10), C.suave);
+    f.addSpacer();
+  });
+}
+
+// Pequeño
+function pequeño(w, lista) {
+  const e = lista[0];
+  const tp = tipoDe(e);
+  txt(w, `${tp.etiqueta}`, Font.boldSystemFont(10), tp.marca);
+  w.addSpacer(4);
+  txt(w, cuenta(e), Font.heavySystemFont(34), C.texto);
+  w.addSpacer(4);
+  txt(w, e.titulo, Font.boldSystemFont(13), C.texto, 2);
+  txt(w, `${e.asignatura} · ${cuando(e)}`, Font.systemFont(10), C.suave, 2);
+}
+
+// Anillo de progreso para el círculo de la pantalla de bloqueo
+function progreso(e) {
+  const n = diasHasta(e);
+  if (n <= 0) return 1;
+  const ventana = e.tipo === "EXAMEN" ? 60 : 14;
+  return Math.max(0.04, 1 - n / ventana);
+}
+function anillo(p) {
+  const tam = 120, grosor = 10;
+  const dc = new DrawContext(); dc.size = new Size(tam, tam); dc.opaque = false; dc.respectScreenScale = true;
+  dc.setLineWidth(grosor);
+  dc.setStrokeColor(new Color("#FFFFFF", 0.3));
+  dc.strokeEllipse(new Rect(grosor / 2, grosor / 2, tam - grosor, tam - grosor));
+  const c = tam / 2, r = c - grosor / 2, pasos = Math.max(2, Math.round(90 * p)), pts = [];
+  for (let i = 0; i <= pasos; i++) {
+    const a = -Math.PI / 2 + 2 * Math.PI * p * i / pasos;
+    pts.push(new Point(c + r * Math.cos(a), c + r * Math.sin(a)));
+  }
+  const path = new Path(); path.addLines(pts);
+  dc.addPath(path); dc.setStrokeColor(Color.white()); dc.setLineWidth(grosor); dc.strokePath();
+  return dc.getImage();
+}
+const ABREV = { "Resistencia": "resist.", "Innovación": "innov.", "Fluidomecánica": "fluido", "Materiales": "mater.", "Ingeniería de Materiales": "mater.", "Ergonomía": "ergo.", "Producto": "product.", "Ingeniería de Producto": "product.", "Electrotecnia": "electro" };
+const corto = (e) => (e.tipo === "EXAMEN" ? "examen" : (ABREV[e.asignatura] || e.asignatura.split(" ")[0].toLowerCase().slice(0, 8)));
+
+// ---------- widget ----------
+async function crear() {
+  const fam = config.widgetFamily || "large";
+  const w = new ListWidget();
+  w.url = "calshow:";
+  w.refreshAfterDate = new Date(Date.now() + 30 * 6e4);
+  const datos = await cargar();
+  const lista = datos ? pendientes(datos) : [];
+
+  if (fam === "accessoryCircular") {
+    w.addAccessoryWidgetBackground = true;
+    const i = Math.min(4, Math.max(1, parseInt(args.widgetParameter || "1", 10) || 1)) - 1;
+    const e = lista[i];
+    if (!e) { txt(w, "—", Font.boldSystemFont(16), Color.white()); return w; }
+    w.backgroundImage = anillo(progreso(e));
+    const a = w.addStack(); a.addSpacer(); txt(a, cuenta(e), Font.heavySystemFont(14), Color.white()); a.addSpacer();
+    const b = w.addStack(); b.addSpacer(); txt(b, corto(e), Font.semiboldSystemFont(8), Color.white()); b.addSpacer();
+    return w;
+  }
+  if (fam === "accessoryRectangular") {
+    const e = lista[0];
+    if (!e) { txt(w, "Nada pendiente", Font.boldSystemFont(13), Color.white()); return w; }
+    txt(w, `${tipoDe(e).etiqueta} · ${cuando(e).toUpperCase()}`, Font.boldSystemFont(10), Color.white());
+    txt(w, e.titulo, Font.boldSystemFont(14), Color.white());
+    txt(w, e.asignatura, Font.systemFont(12), Color.white());
+    return w;
+  }
+  if (fam === "accessoryInline") {
+    const e = lista[0];
+    txt(w, e ? `${e.titulo} · ${cuando(e)}` : "Nada pendiente", Font.systemFont(12), Color.white());
+    return w;
+  }
+
+  w.backgroundColor = C.fondo;
+  w.setPadding(14, 14, 14, 14);
+  if (!datos) { txt(w, "No puedo leer el calendario. Revisa la conexión.", Font.mediumSystemFont(13), C.texto, 3); return w; }
+  if (!lista.length) { txt(w, "Nada pendiente.", Font.mediumSystemFont(14), C.texto); return w; }
+  if (fam === "small") pequeño(w, lista);
+  else if (fam === "medium") mediano(w, lista);
+  else grande(w, lista);
+  w.addSpacer();
+  return w;
+}
+
+const w = await crear();
+if (config.runsInWidget || config.runsInAccessoryWidget) Script.setWidget(w);
+else await w.presentLarge();
+Script.complete();
