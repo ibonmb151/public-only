@@ -8,6 +8,8 @@
 //                  Parámetro del widget: 1, 2, 3 o 4 = qué tarea mostrar (1 = la siguiente).
 //   rectangular → la siguiente tarea con su tipo
 //   en línea    → la siguiente tarea en una línea
+// Toda zona del widget se puede pulsar: abre este mismo script con el detalle del día
+// (qué se entrega, temas y duración del examen, o en qué app está la presentación).
 // Se adapta solo al modo claro u oscuro del iPhone.
 
 const DATA_URL = "https://raw.githubusercontent.com/ibonmb151/public-only/main/widgets/ibon-calendar.json";
@@ -70,13 +72,22 @@ function cuando(e) {
 }
 const cuenta = (e) => { const n = diasHasta(e); return n <= 0 ? "Hoy" : `${n} d`; };
 
+const urlDia = (s) => `scriptable:///run/${encodeURIComponent(Script.name())}?dia=${s}`;
+function detalleTxt(e) {
+  const l = [];
+  if (e.tipo === "ENTREGA") l.push("Qué se entrega: " + (e.entregables || "Por confirmar"));
+  if (e.tipo === "EXAMEN") { l.push("Temas: " + (e.temas || "Por confirmar")); l.push("Duración: " + (e.duracion || "Por confirmar")); }
+  if (e.tipo === "EXPOSICIÓN") l.push("Presentación en: " + (e.app || "Por confirmar"));
+  return l.join("\n");
+}
+
 // ---------- piezas ----------
 function txt(st, s, font, col, lineas = 1) {
   const t = st.addText(s); t.font = font; t.textColor = col; t.lineLimit = lineas; t.minimumScaleFactor = 0.75; return t;
 }
 function tarjeta(st, e, grande) {
   const tp = tipoDe(e);
-  const c = st.addStack(); c.layoutVertically(); c.backgroundColor = tp.tinte; c.cornerRadius = grande ? 16 : 14;
+  const c = st.addStack(); c.layoutVertically(); c.backgroundColor = tp.tinte; c.cornerRadius = grande ? 16 : 14; c.url = urlDia(e.fecha);
   c.setPadding(grande ? 10 : 8, 10, grande ? 10 : 8, 10);
   txt(c, `${tp.etiqueta} · ${e.asignatura.toUpperCase()}`, Font.boldSystemFont(9), tp.marca);
   if (grande) { c.addSpacer(2); txt(c, cuenta(e), Font.heavySystemFont(30), C.texto); }
@@ -115,7 +126,7 @@ function grande(w, lista) {
     const s = iso(d);
     const esHoy = i === 0;
     const celda = semana.addStack(); celda.layoutVertically(); celda.size = new Size(42, 54);
-    celda.cornerRadius = 12; celda.backgroundColor = esHoy ? C.hoyFondo : C.tarjeta; celda.centerAlignContent();
+    celda.cornerRadius = 12; celda.backgroundColor = esHoy ? C.hoyFondo : C.tarjeta; celda.centerAlignContent(); celda.url = urlDia(s);
     const col = esHoy ? C.hoyTexto : C.texto;
     const l1 = celda.addStack(); l1.addSpacer(); txt(l1, DIAS[d.getDay()], Font.semiboldSystemFont(8), esHoy ? C.hoyTexto : C.suave); l1.addSpacer();
     const l2 = celda.addStack(); l2.addSpacer(); txt(l2, String(d.getDate()), Font.boldSystemFont(14), col); l2.addSpacer();
@@ -129,7 +140,7 @@ function grande(w, lista) {
 
   lista.slice(0, 5).forEach((e, i) => {
     if (i) w.addSpacer(6);
-    const f = w.addStack(); f.centerAlignContent(); f.backgroundColor = C.tarjeta; f.cornerRadius = 12; f.setPadding(7, 8, 7, 10);
+    const f = w.addStack(); f.centerAlignContent(); f.backgroundColor = C.tarjeta; f.cornerRadius = 12; f.setPadding(7, 8, 7, 10); f.url = urlDia(e.fecha);
     const barra = f.addStack(); barra.size = new Size(4, 26); barra.cornerRadius = 2; barra.backgroundColor = tipoDe(e).marca;
     f.addSpacer(8);
     const t = f.addStack(); t.layoutVertically();
@@ -176,19 +187,60 @@ function anillo(p) {
 const ABREV = { "Resistencia": "resist.", "Innovación": "innov.", "Fluidomecánica": "fluido", "Materiales": "mater.", "Ingeniería de Materiales": "mater.", "Ergonomía": "ergo.", "Producto": "product.", "Ingeniería de Producto": "product.", "Electrotecnia": "electro" };
 const corto = (e) => (e.tipo === "EXAMEN" ? "examen" : (ABREV[e.asignatura] || e.asignatura.split(" ")[0].toLowerCase().slice(0, 8)));
 
+// ---------- pantalla de detalle (se abre al pulsar el widget) ----------
+async function vistaApp(lista, diaInicial) {
+  const tabla = new UITable();
+  tabla.showSeparators = true;
+  const hoy = dia0(new Date());
+  let dia = diaInicial || iso(hoy);
+  const pintar = () => {
+    tabla.removeAllRows();
+    const cab = new UITableRow(); cab.isHeader = true; cab.addText("Próximos 7 días"); tabla.addRow(cab);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(hoy); d.setDate(d.getDate() + i);
+      const s = iso(d), n = lista.filter((e) => e.fecha === s).length;
+      const f = new UITableRow(); f.height = 46;
+      f.addText(`${s === dia ? "▸ " : ""}${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`, n ? `${n} ${n === 1 ? "tarea" : "tareas"}` : "Nada");
+      f.onSelect = () => { dia = s; pintar(); tabla.reload(); };
+      tabla.addRow(f);
+    }
+    const dd = fechaDe(dia);
+    const h2 = new UITableRow(); h2.isHeader = true; h2.addText(`${DIAS[dd.getDay()]} ${dd.getDate()} ${MESES[dd.getMonth()]}`); tabla.addRow(h2);
+    const delDia = lista.filter((e) => e.fecha === dia);
+    if (!delDia.length) { const v = new UITableRow(); v.addText("Nada este día"); tabla.addRow(v); }
+    delDia.forEach((e) => {
+      const f = new UITableRow(); f.height = 54;
+      f.addText(`${tipoDe(e).etiqueta} · ${e.asignatura}`, `${e.titulo} · ${e.hora || "todo el día"}`);
+      tabla.addRow(f);
+      const t = detalleTxt(e);
+      if (t) { const r = new UITableRow(); r.height = 24 + 18 * t.split("\n").length; r.addText(t); tabla.addRow(r); }
+    });
+    const h3 = new UITableRow(); h3.isHeader = true; h3.addText("Más adelante"); tabla.addRow(h3);
+    lista.filter((e) => diasHasta(e) >= 7).slice(0, 12).forEach((e) => {
+      const f = new UITableRow(); f.height = 50;
+      f.addText(`${tipoDe(e).etiqueta} · ${e.asignatura} · ${cuando(e)}`, e.titulo);
+      f.onSelect = () => { dia = e.fecha; pintar(); tabla.reload(); };
+      tabla.addRow(f);
+    });
+  };
+  pintar();
+  await tabla.present(false);
+}
+
 // ---------- widget ----------
 async function crear() {
   const fam = config.widgetFamily || "large";
   const w = new ListWidget();
-  w.url = "calshow:";
   w.refreshAfterDate = new Date(Date.now() + 30 * 6e4);
   const datos = await cargar();
   const lista = datos ? pendientes(datos) : [];
+  if (lista[0]) w.url = urlDia(lista[0].fecha);
 
   if (fam === "accessoryCircular") {
     w.addAccessoryWidgetBackground = true;
     const i = Math.min(4, Math.max(1, parseInt(args.widgetParameter || "1", 10) || 1)) - 1;
     const e = lista[i];
+    if (e) w.url = urlDia(e.fecha);
     if (!e) { txt(w, "—", Font.boldSystemFont(16), Color.white()); return w; }
     w.backgroundImage = anillo(progreso(e));
     const a = w.addStack(); a.addSpacer(); txt(a, cuenta(e), Font.heavySystemFont(14), Color.white()); a.addSpacer();
@@ -220,7 +272,13 @@ async function crear() {
   return w;
 }
 
-const w = await crear();
-if (config.runsInWidget || config.runsInAccessoryWidget) Script.setWidget(w);
-else await w.presentLarge();
+if (config.runsInWidget || config.runsInAccessoryWidget) {
+  Script.setWidget(await crear());
+} else {
+  const datos = await cargar();
+  const lista = datos ? pendientes(datos) : [];
+  const q = args.queryParameters || {};
+  if (!lista.length) { const a = new Alert(); a.title = "Ibon Calendar"; a.message = "No puedo leer el calendario o no hay nada pendiente."; await a.present(); }
+  else await vistaApp(lista, q.dia);
+}
 Script.complete();
