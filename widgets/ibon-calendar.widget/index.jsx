@@ -1,0 +1,171 @@
+// Ibon Calendar · widget de escritorio para Übersicht (macOS)
+// Muestra "Siguientes", los próximos 7 días con un punto por tarea
+// y, al pulsar un día, el detalle de lo que hay ese día.
+//
+// Instalación: copia la carpeta "ibon-calendar.widget" en la carpeta de widgets de Übersicht
+// y pega abajo, en DATA_URL, la dirección del archivo widgets/ibon-calendar.json del repositorio público
+// (la misma que la del .ics, añadiendo la carpeta widgets/ y cambiando .ics por .json).
+
+const DATA_URL = "https://raw.githubusercontent.com/ibonmb151/public-only/main/widgets/ibon-calendar.json";
+
+export const command = `curl -s --max-time 10 "${DATA_URL}"`;
+export const refreshFrequency = 30 * 60 * 1000; // cada 30 minutos
+
+export const initialState = { output: "", dia: null };
+
+export const updateState = (event, prev) => {
+  if (event.type === "ELEGIR_DIA") return { ...prev, dia: event.dia === prev.dia ? null : event.dia };
+  if (event.output !== undefined) return { ...prev, output: event.output, error: event.error };
+  return prev;
+};
+
+// Posición en el escritorio: a la izquierda, debajo de la barra de menús.
+export const className = `
+  left: 40px;
+  top: 52px;
+  width: 500px;
+  font-family: "Plus Jakarta Sans", -apple-system, system-ui, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+`;
+
+const COLOR = {
+  ENTREGA: { fondo: "rgba(150,205,240,.22)", texto: "#bfe3f7", punto: "#9fd8f5" },
+  EXAMEN: { fondo: "rgba(255,150,130,.24)", texto: "#ffc4b8", punto: "#ff9a8a" },
+  "EXPOSICIÓN": { fondo: "rgba(190,150,240,.22)", texto: "#dcc7ff", punto: "#c7a6ff" },
+};
+const DIAS = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dia0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const fechaDe = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const diasHasta = (s) => Math.round((fechaDe(s) - dia0(new Date())) / 864e5);
+const cuando = (e) => {
+  const n = diasHasta(e.fecha);
+  const h = e.hora ? ` · ${e.hora}` : "";
+  if (n === 0) return `hoy${h}`;
+  if (n === 1) return `mañana${h}`;
+  const d = fechaDe(e.fecha);
+  return `${DIAS[d.getDay()].toLowerCase()} ${d.getDate()} ${MESES[d.getMonth()]}${h}`;
+};
+const cuenta = (e) => { const n = diasHasta(e.fecha); return n <= 0 ? "Hoy" : n === 1 ? "1 día" : `${n} días`; };
+
+const panel = {
+  borderRadius: 26,
+  background: "rgba(24,22,40,.42)",
+  border: "1px solid rgba(255,255,255,.2)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,.16), 0 18px 40px rgba(0,0,0,.25)",
+  WebkitBackdropFilter: "saturate(160%) blur(28px)",
+  backdropFilter: "saturate(160%) blur(28px)",
+  padding: "18px 20px",
+  boxSizing: "border-box",
+};
+const etiqueta = { fontSize: 10, fontWeight: 800, letterSpacing: ".08em" };
+
+const Detalle = ({ e }) => {
+  const filas = [];
+  if (e.tipo === "ENTREGA" && e.entregables) filas.push(["Qué se entrega", e.entregables]);
+  if (e.tipo === "EXAMEN") {
+    filas.push(["Temas", e.temas || "Por confirmar"]);
+    filas.push(["Duración", e.duracion || "Por confirmar"]);
+  }
+  if (e.tipo === "EXPOSICIÓN") filas.push(["Presentación en", e.app || "Por confirmar"]);
+  return (
+    <div style={{ marginTop: 6, display: "flex", flexDirection: "column", gap: 3 }}>
+      {filas.map(([k, v]) => (
+        <div key={k} style={{ fontSize: 11, opacity: 0.85 }}><b>{k}:</b> {v}</div>
+      ))}
+    </div>
+  );
+};
+
+const Tarjeta = ({ e, grande }) => {
+  const c = COLOR[e.tipo] || COLOR.ENTREGA;
+  return (
+    <div style={{ borderRadius: grande ? 18 : 16, background: c.fondo, padding: grande ? "14px 16px" : "10px 12px" }}>
+      <div style={{ ...etiqueta, color: c.texto }}>{e.tipo} · {e.asignatura.toUpperCase()}</div>
+      {grande && <div style={{ fontSize: 44, fontWeight: 800, lineHeight: 1, marginTop: 4 }}>{cuenta(e)}</div>}
+      <div style={{ fontSize: grande ? 16 : 13, fontWeight: 700, marginTop: 4 }}>{e.titulo}</div>
+      <div style={{ fontSize: 11, opacity: 0.75 }}>{cuando(e)}</div>
+      <Detalle e={e} />
+    </div>
+  );
+};
+
+export const render = ({ output, error, dia }, dispatch) => {
+  let datos = [];
+  try { datos = JSON.parse(output || "[]"); } catch (err) { datos = null; }
+
+  const fuente = <style>{`@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');`}</style>;
+
+  if (!datos || error) {
+    return (
+      <div style={panel}>{fuente}
+        <div style={{ fontWeight: 700 }}>No puedo leer el calendario</div>
+        <div style={{ fontSize: 12, opacity: 0.8, marginTop: 4 }}>Revisa la dirección en DATA_URL y la conexión a internet.</div>
+      </div>
+    );
+  }
+
+  const hoy = dia0(new Date());
+  const proximas = datos.filter((e) => fechaDe(e.fecha) >= hoy).sort((a, b) => (a.fecha + (a.hora || "99")).localeCompare(b.fecha + (b.hora || "99")));
+  const siete = Array.from({ length: 7 }, (_, i) => { const d = new Date(hoy); d.setDate(d.getDate() + i); return d; });
+  const deDia = (s) => proximas.filter((e) => e.fecha === s);
+  const siguienteExamen = proximas.find((e) => e.tipo === "EXAMEN");
+  const [primera, segunda] = proximas.filter((e) => e.tipo !== "EXAMEN");
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {fuente}
+      <div style={panel}>
+        <div style={{ ...etiqueta, fontSize: 11, opacity: 0.75 }}>SIGUIENTES</div>
+        <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+          <div style={{ flex: 1.4, minWidth: 0 }}>{primera ? <Tarjeta e={primera} grande /> : <div>Nada pendiente.</div>}</div>
+          <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+            {segunda && <Tarjeta e={segunda} />}
+            {siguienteExamen && <Tarjeta e={siguienteExamen} />}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ ...panel, background: "rgba(24,22,40,.32)", padding: "14px 16px" }}>
+        <div style={{ ...etiqueta, fontSize: 11, opacity: 0.75, marginBottom: 8 }}>PRÓXIMOS 7 DÍAS · PULSA UN DÍA</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 6, textAlign: "center" }}>
+          {siete.map((d) => {
+            const s = iso(d);
+            const tareas = deDia(s);
+            const activo = dia === s;
+            const esHoy = s === iso(hoy);
+            return (
+              <button
+                key={s}
+                onClick={() => dispatch({ type: "ELEGIR_DIA", dia: s })}
+                style={{
+                  cursor: "pointer", border: "none", borderRadius: 12, padding: "7px 0", font: "inherit",
+                  background: activo ? "rgba(255,255,255,.9)" : esHoy ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.08)",
+                  color: activo ? "#1d1d2b" : "#fff",
+                }}
+              >
+                <div style={{ fontSize: 9, fontWeight: 700, opacity: 0.65 }}>{DIAS[d.getDay()]}</div>
+                <div style={{ fontSize: 15, fontWeight: 800 }}>{d.getDate()}</div>
+                <div style={{ display: "flex", gap: 2, justifyContent: "center", marginTop: 3, height: 5 }}>
+                  {tareas.map((t, i) => <i key={i} style={{ width: 5, height: 5, borderRadius: "50%", background: (COLOR[t.tipo] || COLOR.ENTREGA).punto }} />)}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {dia && (
+          <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.85 }}>
+              {(() => { const d = fechaDe(dia); return `${DIAS[d.getDay()].toLowerCase()} ${d.getDate()} ${MESES[d.getMonth()]}`; })()}
+            </div>
+            {deDia(dia).length ? deDia(dia).map((e, i) => <Tarjeta key={i} e={e} />) : <div style={{ fontSize: 12, opacity: 0.75 }}>Nada este día.</div>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
