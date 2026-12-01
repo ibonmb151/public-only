@@ -11,10 +11,11 @@ const DATA_URL = "https://raw.githubusercontent.com/ibonmb151/public-only/main/w
 export const command = `curl -s --max-time 10 "${DATA_URL}"`;
 export const refreshFrequency = 30 * 60 * 1000; // cada 30 minutos
 
-export const initialState = { output: "", dia: null };
+export const initialState = { output: "", dia: null, abierta: null };
 
 export const updateState = (event, prev) => {
-  if (event.type === "ELEGIR_DIA") return { ...prev, dia: event.dia === prev.dia ? null : event.dia };
+  if (event.type === "ELEGIR_DIA") return { ...prev, dia: event.dia === prev.dia ? null : event.dia, abierta: null };
+  if (event.type === "ABRIR_TAREA") return { ...prev, abierta: event.clave === prev.abierta ? null : event.clave };
   if (event.output !== undefined) return { ...prev, output: event.output, error: event.error };
   return prev;
 };
@@ -93,7 +94,28 @@ const Tarjeta = ({ e, grande }) => {
   );
 };
 
-export const render = ({ output, error, dia }, dispatch) => {
+// Fila compacta: tipo, título y hora en una línea. Al pulsarla se despliega el detalle.
+const Fila = ({ e, abierta, alPulsar }) => {
+  const c = COLOR[e.tipo] || COLOR.ENTREGA;
+  return (
+    <div onClick={alPulsar} style={{ cursor: "pointer", borderRadius: 12, background: c.fondo, padding: "8px 10px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <span style={{ ...etiqueta, fontSize: 9, color: c.texto, flexShrink: 0 }}>{e.tipo}</span>
+        <span style={{ fontSize: 13, fontWeight: 700, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.titulo}</span>
+        <span style={{ fontSize: 11, opacity: 0.75, flexShrink: 0 }}>{e.hora || "todo el día"}</span>
+        <span style={{ fontSize: 11, opacity: 0.6, flexShrink: 0 }}>{abierta ? "▴" : "▾"}</span>
+      </div>
+      {abierta && (
+        <div>
+          <div style={{ fontSize: 11, opacity: 0.75, marginTop: 4 }}>{e.asignatura}</div>
+          <Detalle e={e} />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const render = ({ output, error, dia, abierta }, dispatch) => {
   let datos = [];
   try { datos = JSON.parse(output || "[]"); } catch (err) { datos = null; }
 
@@ -162,7 +184,14 @@ export const render = ({ output, error, dia }, dispatch) => {
             <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.85 }}>
               {(() => { const d = fechaDe(dia); return `${DIAS[d.getDay()].toLowerCase()} ${d.getDate()} ${MESES[d.getMonth()]}`; })()}
             </div>
-            {deDia(dia).length ? deDia(dia).map((e, i) => <Tarjeta key={i} e={e} />) : <div style={{ fontSize: 12, opacity: 0.75 }}>Nada este día.</div>}
+            <div style={{ maxHeight: 260, overflowY: "auto", display: "flex", flexDirection: "column", gap: 6, paddingRight: 2 }}>
+              {deDia(dia).length
+                ? deDia(dia).map((e, i) => {
+                    const clave = `${dia}-${i}`;
+                    return <Fila key={clave} e={e} abierta={abierta === clave} alPulsar={() => dispatch({ type: "ABRIR_TAREA", clave })} />;
+                  })
+                : <div style={{ fontSize: 12, opacity: 0.75 }}>Nada este día.</div>}
+            </div>
           </div>
         )}
       </div>
