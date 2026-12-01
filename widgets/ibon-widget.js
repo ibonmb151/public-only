@@ -8,6 +8,9 @@
 //                  Parámetro del widget: 1, 2, 3 o 4 = qué tarea mostrar (1 = la siguiente).
 //   rectangular → la siguiente tarea con su tipo
 //   en línea    → la siguiente tarea en una línea
+// Pila de días (pantalla de inicio): añade varios widgets de Scriptable en una pila y pon en cada
+// uno el parámetro d0 (hoy), d1 (mañana), d2 ... d6. Deslizando la pila cambias de día sin abrir nada.
+// Al tocar uno de estos widgets se abre la app Calendario, no Scriptable.
 // Toda zona del widget se puede pulsar: abre este mismo script con el detalle del día
 // (qué se entrega, temas y duración del examen, o en qué app está la presentación).
 // Se adapta solo al modo claro u oscuro del iPhone.
@@ -227,6 +230,34 @@ async function vistaApp(lista, diaInicial) {
   await tabla.present(false);
 }
 
+// Un día entero con detalle (para la pila de widgets)
+function porDia(w, lista, n, fam) {
+  const hoy = dia0(new Date());
+  const d = new Date(hoy); d.setDate(d.getDate() + n);
+  const s = iso(d);
+  const tareas = lista.filter((e) => e.fecha === s);
+  const cab = w.addStack(); cab.centerAlignContent();
+  txt(cab, `${DIAS[d.getDay()].toLowerCase()} ${d.getDate()} ${MESES[d.getMonth()]}`, Font.heavySystemFont(18), C.texto);
+  cab.addSpacer();
+  for (let i = 0; i < 7; i++) {
+    const p = cab.addStack(); p.size = new Size(i === n ? 14 : 6, 6); p.cornerRadius = 3;
+    p.backgroundColor = i === n ? C.texto : C.suave;
+    if (i < 6) cab.addSpacer(3);
+  }
+  w.addSpacer(8);
+  const max = fam === "small" ? 1 : fam === "medium" ? 2 : 5;
+  if (!tareas.length) { txt(w, n === 0 ? "Nada más hoy" : "Nada este día", Font.mediumSystemFont(14), C.suave); return; }
+  tareas.slice(0, max).forEach((e, i) => {
+    if (i) w.addSpacer(6);
+    const tp = tipoDe(e);
+    const c = w.addStack(); c.layoutVertically(); c.backgroundColor = tp.tinte; c.cornerRadius = 14; c.setPadding(8, 10, 8, 10);
+    txt(c, `${tp.etiqueta} · ${e.asignatura.toUpperCase()} · ${e.hora || "todo el día"}`, Font.boldSystemFont(9), tp.marca);
+    txt(c, e.titulo, Font.boldSystemFont(13), C.texto, 2);
+    if (fam !== "small") detalleTxt(e).split("\n").forEach((l) => txt(c, l, Font.systemFont(10), C.suave, 2));
+  });
+  if (tareas.length > max) { w.addSpacer(4); txt(w, `+${tareas.length - max} más`, Font.mediumSystemFont(11), C.suave); }
+}
+
 // ---------- widget ----------
 async function crear() {
   const fam = config.widgetFamily || "large";
@@ -236,6 +267,16 @@ async function crear() {
   const lista = datos ? pendientes(datos) : [];
   if (lista[0]) w.url = urlDia(lista[0].fecha);
 
+  const mDia = /^d([0-6])$/.exec((args.widgetParameter || "").trim());
+  if (mDia && !fam.startsWith("accessory")) {
+    w.backgroundColor = C.fondo;
+    w.setPadding(14, 14, 14, 14);
+    w.url = "calshow:";
+    if (!datos) txt(w, "No puedo leer el calendario. Revisa la conexión.", Font.mediumSystemFont(13), C.texto, 3);
+    else porDia(w, lista, parseInt(mDia[1], 10), fam);
+    w.addSpacer();
+    return w;
+  }
   if (fam === "accessoryCircular") {
     w.addAccessoryWidgetBackground = true;
     const i = Math.min(4, Math.max(1, parseInt(args.widgetParameter || "1", 10) || 1)) - 1;
