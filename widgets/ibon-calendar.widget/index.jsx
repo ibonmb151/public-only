@@ -24,7 +24,7 @@ export const updateState = (event, prev) => {
 export const className = `
   left: 40px;
   top: 52px;
-  width: 500px;
+  width: 960px;
   font-family: "Plus Jakarta Sans", -apple-system, system-ui, sans-serif;
   color: #fff;
   -webkit-font-smoothing: antialiased;
@@ -158,7 +158,7 @@ export const render = ({ output, error, dia, abierta }, dispatch) => {
   const macro = (
     <div style={panel}>
       <div style={{ ...etiqueta, fontSize: 11, opacity: 0.75 }}>PLAN HASTA EL 31 DE ENERO · POR ASIGNATURA</div>
-      <div style={{ maxHeight: 340, overflowY: "auto", marginTop: 10, display: "flex", flexDirection: "column", gap: 12, paddingRight: 4 }}>
+      <div style={{ maxHeight: 640, overflowY: "auto", marginTop: 10, display: "flex", flexDirection: "column", gap: 12, paddingRight: 4 }}>
         {listaGrupos.length ? listaGrupos.map(([asig, items]) => (
           <div key={asig}>
             <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 4 }}>{asig} <span style={{ fontSize: 11, fontWeight: 600, opacity: 0.6 }}>· {items.length}</span></div>
@@ -176,9 +176,9 @@ export const render = ({ output, error, dia, abierta }, dispatch) => {
   );
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
       {fuente}
-      {macro}
+      <div style={{ width: 500, flexShrink: 0, display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={panel}>
         <div style={{ ...etiqueta, fontSize: 11, opacity: 0.75 }}>SIGUIENTES</div>
         <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
@@ -234,6 +234,8 @@ export const render = ({ output, error, dia, abierta }, dispatch) => {
           </div>
         )}
       </div>
+      </div>
+      <div style={{ width: 448, flexShrink: 0 }}>{macro}</div>
     </div>
   );
 };
