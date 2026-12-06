@@ -33,6 +33,8 @@ const TIPO = {
   EXAMEN: { marca: dyn("#D9675A", "#FF9A8A"), tinte: dyn("#FFB3A8", "#FF9A8A", 0.28), etiqueta: "EXAMEN" },
   "EXPOSICIÓN": { marca: dyn("#9A6FD6", "#C7A6FF"), tinte: dyn("#D4B8F5", "#C7A6FF", 0.28), etiqueta: "EXPOSICIÓN" },
 };
+TIPO.VISITA = { marca: dyn("#2F9E84", "#9FE8D2"), tinte: dyn("#B9EFE0", "#9FE8D2", 0.25), etiqueta: "VISITA" };
+TIPO.HITO = { marca: dyn("#6B6F8A", "#C8CBDB"), tinte: dyn("#E0E2EC", "#C8CBDB", 0.2), etiqueta: "HITO" };
 const tipoDe = (e) => TIPO[e.tipo] || TIPO.ENTREGA;
 
 // ---------- datos ----------
@@ -57,6 +59,7 @@ const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "o
 function pendientes(datos) {
   const ahora = new Date();
   return datos
+    .filter((e) => e.tipo !== "HITO")
     .filter((e) => {
       if (!e.hora) return fechaDe(e.fecha) >= dia0(ahora);
       const [h, m] = e.hora.split(":").map(Number);

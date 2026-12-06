@@ -69,6 +69,13 @@
   "tipo": "EXPOSICIÓN"
  },
  {
+  "fecha": "2026-12-10",
+  "hora": "10:35",
+  "asignatura": "Ergonomía",
+  "titulo": "Visita voluntaria a Lantegi Batuak (Sondika)",
+  "tipo": "VISITA"
+ },
+ {
   "fecha": "2026-12-11",
   "hora": "23:59",
   "asignatura": "Fluidomecánica",
@@ -77,12 +84,31 @@
   "tipo": "ENTREGA"
  },
  {
+  "fecha": "2026-12-15",
+  "asignatura": "Todas",
+  "titulo": "Último día de clase",
+  "tipo": "HITO"
+ },
+ {
   "fecha": "2026-12-16",
   "hora": "23:59",
   "asignatura": "Resistencia",
   "titulo": "Soporte de bobina",
   "entregables": "Proyecto ANSYS .wbpz + memoria (máx. 15 págs.)",
   "tipo": "ENTREGA"
+ },
+ {
+  "fecha": "2026-12-16",
+  "fecha_fin": "2027-01-15",
+  "asignatura": "Todas",
+  "titulo": "Periodo de exámenes (convocatoria ordinaria)",
+  "tipo": "HITO"
+ },
+ {
+  "fecha": "2026-12-16",
+  "asignatura": "Resistencia",
+  "titulo": "Examen convocatoria ordinaria",
+  "tipo": "EXAMEN"
  },
  {
   "fecha": "2026-12-18",
@@ -110,14 +136,6 @@
  {
   "fecha": "2027-01-08",
   "asignatura": "Fluidomecánica",
-  "titulo": "Examen ordinaria",
-  "temas": "Por confirmar",
-  "duracion": "Por confirmar",
-  "tipo": "EXAMEN"
- },
- {
-  "fecha": "2027-01-11",
-  "asignatura": "Electrotecnia",
   "titulo": "Examen ordinaria",
   "temas": "Por confirmar",
   "duracion": "Por confirmar",

@@ -34,7 +34,10 @@ const COLOR = {
   ENTREGA: { fondo: "rgba(150,205,240,.22)", texto: "#bfe3f7", punto: "#9fd8f5" },
   EXAMEN: { fondo: "rgba(255,150,130,.24)", texto: "#ffc4b8", punto: "#ff9a8a" },
   "EXPOSICIÓN": { fondo: "rgba(190,150,240,.22)", texto: "#dcc7ff", punto: "#c7a6ff" },
+  VISITA: { fondo: "rgba(150,230,210,.2)", texto: "#c4f5e6", punto: "#9fe8d2" },
+  HITO: { fondo: "rgba(255,255,255,.12)", texto: "#e6e6ee", punto: "#ffffff" },
 };
+const ORDEN_GRUPO = (a, b) => a.localeCompare(b);
 const DIAS = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
@@ -135,11 +138,47 @@ export const render = ({ output, error, dia, abierta }, dispatch) => {
   const siete = Array.from({ length: 7 }, (_, i) => { const d = new Date(hoy); d.setDate(d.getDate() + i); return d; });
   const deDia = (s) => proximas.filter((e) => e.fecha === s);
   const siguienteExamen = proximas.find((e) => e.tipo === "EXAMEN");
-  const [primera, segunda] = proximas.filter((e) => e.tipo !== "EXAMEN");
+  const [primera, segunda] = proximas.filter((e) => e.tipo !== "EXAMEN" && e.tipo !== "HITO");
+
+  // Plan macro: todo lo que queda, agrupado por asignatura (hasta el 31/1 para incluir los exámenes).
+  const hasta = "2027-01-31";
+  const grupos = {};
+  proximas.filter((e) => e.fecha <= hasta).forEach((e) => { (grupos[e.asignatura] = grupos[e.asignatura] || []).push(e); });
+  const listaGrupos = Object.entries(grupos).sort((a, b) => {
+    if (a[0] === "Todas") return 1;
+    if (b[0] === "Todas") return -1;
+    return (a[1][0].fecha + (a[1][0].hora || "")).localeCompare(b[1][0].fecha + (b[1][0].hora || ""));
+  });
+  const corta = (e) => {
+    const d = fechaDe(e.fecha);
+    const f = `${d.getDate()} ${MESES[d.getMonth()]}`;
+    const rango = e.fecha_fin ? ` – ${fechaDe(e.fecha_fin).getDate()} ${MESES[fechaDe(e.fecha_fin).getMonth()]}` : "";
+    return `${f}${rango}${e.hora ? " · " + e.hora : ""}`;
+  };
+  const macro = (
+    <div style={panel}>
+      <div style={{ ...etiqueta, fontSize: 11, opacity: 0.75 }}>PLAN HASTA EL 31 DE ENERO · POR ASIGNATURA</div>
+      <div style={{ maxHeight: 340, overflowY: "auto", marginTop: 10, display: "flex", flexDirection: "column", gap: 12, paddingRight: 4 }}>
+        {listaGrupos.length ? listaGrupos.map(([asig, items]) => (
+          <div key={asig}>
+            <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 4 }}>{asig} <span style={{ fontSize: 11, fontWeight: 600, opacity: 0.6 }}>· {items.length}</span></div>
+            {items.map((e, i) => (
+              <div key={i} style={{ display: "flex", gap: 8, alignItems: "baseline", fontSize: 12, padding: "3px 0" }}>
+                <span style={{ ...etiqueta, fontSize: 9, color: (COLOR[e.tipo] || COLOR.ENTREGA).texto, flexShrink: 0, width: 66 }}>{e.tipo}</span>
+                <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.titulo}</span>
+                <span style={{ opacity: 0.75, flexShrink: 0 }}>{corta(e)}</span>
+              </div>
+            ))}
+          </div>
+        )) : <div style={{ fontSize: 12, opacity: 0.75 }}>Nada pendiente.</div>}
+      </div>
+    </div>
+  );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {fuente}
+      {macro}
       <div style={panel}>
         <div style={{ ...etiqueta, fontSize: 11, opacity: 0.75 }}>SIGUIENTES</div>
         <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
