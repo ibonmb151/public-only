@@ -137,7 +137,7 @@
   "fecha": "2027-01-08",
   "asignatura": "Fluidomecánica",
   "titulo": "Examen ordinaria",
-  "temas": "Por confirmar",
+  "temas": "Ud. 4 (máquinas de fluido compresible) y Ud. 5 (tecnología de vacío)",
   "duracion": "Por confirmar",
   "tipo": "EXAMEN"
  },
@@ -145,7 +145,7 @@
   "fecha": "2027-01-11",
   "asignatura": "Ingeniería de Materiales",
   "titulo": "Examen ordinaria",
-  "temas": "Por confirmar",
+  "temas": "Selección de materiales (Ud. 6, apoyada en Ud. 2–5); confirmar",
   "duracion": "Por confirmar",
   "tipo": "EXAMEN"
  },
@@ -162,7 +162,7 @@
   "hora": "11:30",
   "asignatura": "Producto",
   "titulo": "Presentación + examen teórico TP 4",
-  "temas": "TP 4 Mini Pimmer (CE1, CE2, CE3) + examen teórico",
+  "temas": "Todo: Ud. 0–6 (proceso, marketing, CAD, CMF, prototipado, validación)",
   "duracion": "Presentación máx. 1 h + examen teórico máx. 1 h",
   "tipo": "EXAMEN"
  },
@@ -170,7 +170,7 @@
   "fecha": "2027-01-15",
   "asignatura": "Ergonomía",
   "titulo": "Examen ordinaria",
-  "temas": "Por confirmar",
+  "temas": "Todo: Ud. 1–9 (antropometría, carga física, puestos, máquinas, herramientas, psicosocial, check list)",
   "duracion": "Por confirmar",
   "tipo": "EXAMEN"
  }
