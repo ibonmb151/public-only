@@ -35,6 +35,7 @@ const COLOR = {
   EXAMEN: { fondo: "rgba(255,150,130,.24)", texto: "#ffc4b8", punto: "#ff9a8a" },
   "EXPOSICIÓN": { fondo: "rgba(190,150,240,.22)", texto: "#dcc7ff", punto: "#c7a6ff" },
   VISITA: { fondo: "rgba(150,230,210,.2)", texto: "#c4f5e6", punto: "#9fe8d2" },
+  ESTUDIO: { fondo: "rgba(255,215,130,.22)", texto: "#ffe2a8", punto: "#ffd27a" },
   HITO: { fondo: "rgba(255,255,255,.12)", texto: "#e6e6ee", punto: "#ffffff" },
 };
 const ORDEN_GRUPO = (a, b) => a.localeCompare(b);
@@ -138,12 +139,12 @@ export const render = ({ output, error, dia, abierta }, dispatch) => {
   const siete = Array.from({ length: 7 }, (_, i) => { const d = new Date(hoy); d.setDate(d.getDate() + i); return d; });
   const deDia = (s) => proximas.filter((e) => e.fecha === s);
   const siguienteExamen = proximas.find((e) => e.tipo === "EXAMEN");
-  const [primera, segunda] = proximas.filter((e) => e.tipo !== "EXAMEN" && e.tipo !== "HITO");
+  const [primera, segunda] = proximas.filter((e) => e.tipo !== "EXAMEN" && e.tipo !== "HITO" && e.tipo !== "ESTUDIO");
 
   // Plan macro: todo lo que queda, agrupado por asignatura (hasta el 31/1 para incluir los exámenes).
   const hasta = "2027-01-31";
   const grupos = {};
-  proximas.filter((e) => e.fecha <= hasta).forEach((e) => { (grupos[e.asignatura] = grupos[e.asignatura] || []).push(e); });
+  proximas.filter((e) => e.fecha <= hasta && e.tipo !== "ESTUDIO").forEach((e) => { (grupos[e.asignatura] = grupos[e.asignatura] || []).push(e); });
   const listaGrupos = Object.entries(grupos).sort((a, b) => {
     if (a[0] === "Todas") return 1;
     if (b[0] === "Todas") return -1;

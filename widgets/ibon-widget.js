@@ -35,6 +35,7 @@ const TIPO = {
 };
 TIPO.VISITA = { marca: dyn("#2F9E84", "#9FE8D2"), tinte: dyn("#B9EFE0", "#9FE8D2", 0.25), etiqueta: "VISITA" };
 TIPO.HITO = { marca: dyn("#6B6F8A", "#C8CBDB"), tinte: dyn("#E0E2EC", "#C8CBDB", 0.2), etiqueta: "HITO" };
+TIPO.ESTUDIO = { marca: dyn("#B7791F", "#FFD27A"), tinte: dyn("#FFE7B8", "#FFD27A", 0.25), etiqueta: "ESTUDIO" };
 const tipoDe = (e) => TIPO[e.tipo] || TIPO.ENTREGA;
 
 // ---------- datos ----------
@@ -104,8 +105,11 @@ function tarjeta(st, e, grande) {
   return c;
 }
 
+const sinEstudio = (l) => l.filter((e) => e.tipo !== "ESTUDIO");
+
 // Mediano: "Inicio 1"
 function mediano(w, lista) {
+  lista = sinEstudio(lista);
   const noExamen = lista.filter((e) => e.tipo !== "EXAMEN");
   const examen = lista.find((e) => e.tipo === "EXAMEN");
   const fila = w.addStack(); fila.spacing = 8;
@@ -144,7 +148,7 @@ function grande(w, lista) {
   }
   w.addSpacer(10);
 
-  lista.slice(0, 5).forEach((e, i) => {
+  sinEstudio(lista).slice(0, 5).forEach((e, i) => {
     if (i) w.addSpacer(6);
     const f = w.addStack(); f.centerAlignContent(); f.backgroundColor = C.tarjeta; f.cornerRadius = 12; f.setPadding(7, 8, 7, 10); f.url = urlDia(e.fecha);
     const barra = f.addStack(); barra.size = new Size(4, 26); barra.cornerRadius = 2; barra.backgroundColor = tipoDe(e).marca;
@@ -158,7 +162,7 @@ function grande(w, lista) {
 
 // Pequeño
 function pequeño(w, lista) {
-  const e = lista[0];
+  const e = sinEstudio(lista)[0] || lista[0];
   const tp = tipoDe(e);
   txt(w, `${tp.etiqueta}`, Font.boldSystemFont(10), tp.marca);
   w.addSpacer(4);
@@ -283,7 +287,7 @@ async function crear() {
   if (fam === "accessoryCircular") {
     w.addAccessoryWidgetBackground = true;
     const i = Math.min(4, Math.max(1, parseInt(args.widgetParameter || "1", 10) || 1)) - 1;
-    const e = lista[i];
+    const e = sinEstudio(lista)[i];
     if (e) w.url = urlDia(e.fecha);
     if (!e) { txt(w, "—", Font.boldSystemFont(16), Color.white()); return w; }
     w.backgroundImage = anillo(progreso(e));
@@ -292,7 +296,7 @@ async function crear() {
     return w;
   }
   if (fam === "accessoryRectangular") {
-    const e = lista[0];
+    const e = sinEstudio(lista)[0];
     if (!e) { txt(w, "Nada pendiente", Font.boldSystemFont(13), Color.white()); return w; }
     txt(w, `${tipoDe(e).etiqueta} · ${cuando(e).toUpperCase()}`, Font.boldSystemFont(10), Color.white());
     txt(w, e.titulo, Font.boldSystemFont(14), Color.white());
@@ -300,7 +304,7 @@ async function crear() {
     return w;
   }
   if (fam === "accessoryInline") {
-    const e = lista[0];
+    const e = sinEstudio(lista)[0];
     txt(w, e ? `${e.titulo} · ${cuando(e)}` : "Nada pendiente", Font.systemFont(12), Color.white());
     return w;
   }

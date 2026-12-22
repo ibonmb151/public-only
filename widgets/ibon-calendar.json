@@ -134,12 +134,102 @@
   "tipo": "EXPOSICIÓN"
  },
  {
+  "fecha": "2026-12-22",
+  "asignatura": "Producto",
+  "titulo": "TP4: repartir bloques con el grupo",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-23",
+  "asignatura": "Producto",
+  "titulo": "TP4: empezar tu parte",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-24",
+  "asignatura": "Producto",
+  "titulo": "TP4: avanzar tu parte",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-26",
+  "asignatura": "Producto",
+  "titulo": "TP4: CAD y planos",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-27",
+  "asignatura": "Producto",
+  "titulo": "TP4: planos",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-28",
+  "asignatura": "Ingeniería de Materiales",
+  "titulo": "Índices de material (Ud. 6)",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-29",
+  "asignatura": "Producto",
+  "titulo": "TP4: prototipo",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2026-12-30",
+  "asignatura": "Ingeniería de Materiales",
+  "titulo": "Diagramas de Ashby (Ud. 6)",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-02",
+  "asignatura": "Producto",
+  "titulo": "TP4: montar el PDF",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-03",
+  "asignatura": "Producto",
+  "titulo": "TP4: revisión en grupo",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-04",
+  "asignatura": "Fluidomecánica",
+  "titulo": "Ud. 4: compresores y ventiladores",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-05",
+  "asignatura": "Fluidomecánica",
+  "titulo": "Ud. 5: tecnología de vacío",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-07",
+  "asignatura": "Fluidomecánica",
+  "titulo": "Simulacro y repaso",
+  "tipo": "ESTUDIO"
+ },
+ {
   "fecha": "2027-01-08",
   "asignatura": "Fluidomecánica",
   "titulo": "Examen ordinaria",
   "temas": "Ud. 4 (máquinas de fluido compresible) y Ud. 5 (tecnología de vacío)",
   "duracion": "Por confirmar",
   "tipo": "EXAMEN"
+ },
+ {
+  "fecha": "2027-01-09",
+  "asignatura": "Ingeniería de Materiales",
+  "titulo": "Ejercicios de selección",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-10",
+  "asignatura": "Ingeniería de Materiales",
+  "titulo": "Repaso Ud. 2 a 5",
+  "tipo": "ESTUDIO"
  },
  {
   "fecha": "2027-01-11",
@@ -150,12 +240,24 @@
   "tipo": "EXAMEN"
  },
  {
+  "fecha": "2027-01-11",
+  "asignatura": "Producto",
+  "titulo": "TP4: revisión final (tarde)",
+  "tipo": "ESTUDIO"
+ },
+ {
   "fecha": "2027-01-12",
   "hora": "23:59",
   "asignatura": "Producto",
   "titulo": "Entrega TP 4 (examen final)",
   "entregables": "PDF (máx. 30 págs.) + CAD .XT + planos 2D en PDF + ZIP",
   "tipo": "ENTREGA"
+ },
+ {
+  "fecha": "2027-01-12",
+  "asignatura": "Producto",
+  "titulo": "TP4: subir por la mañana y ensayar",
+  "tipo": "ESTUDIO"
  },
  {
   "fecha": "2027-01-13",
@@ -165,6 +267,18 @@
   "temas": "Todo: Ud. 0–6 (proceso, marketing, CAD, CMF, prototipado, validación)",
   "duracion": "Presentación máx. 1 h + examen teórico máx. 1 h",
   "tipo": "EXAMEN"
+ },
+ {
+  "fecha": "2027-01-13",
+  "asignatura": "Ergonomía",
+  "titulo": "Empezar repaso (tarde)",
+  "tipo": "ESTUDIO"
+ },
+ {
+  "fecha": "2027-01-14",
+  "asignatura": "Ergonomía",
+  "titulo": "Repaso Ud. 1 a 9 y check list",
+  "tipo": "ESTUDIO"
  },
  {
   "fecha": "2027-01-15",
